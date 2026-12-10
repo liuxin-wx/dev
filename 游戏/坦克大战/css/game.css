@@ -113,6 +113,9 @@ canvas {
 
 .actions { display: flex; gap: 10px; }
 
+.actions[hidden],
+#again[hidden] { display: none; }
+
 button {
   border: 1px solid var(--brass);
   background: #3a2e18;
