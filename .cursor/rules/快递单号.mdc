@@ -1,0 +1,19 @@
+---
+description: 快递单号是本地独立工具，改它时不同步尔家知识库、也不同步线上 waybill
+globs: 快递单号/**
+alwaysApply: true
+---
+
+# 快递单号不走尔家知识库
+
+`快递单号/`（含 `index.html`）是工作空间里的本地独立页面，不是尔家业务仓。
+
+处理该目录的任何修改、打开、外网分享、单号规则调整时：
+
+- 不要执行 `erjia-ai-knowledge/scripts/setup-workspace.sh`
+- 不要读 `erjia-ai-knowledge/AGENTS.md`、任务路由表或项目三件套
+- 不要建议或实际更新尔家知识库
+- 不要套用尔家 Git 分支、交付材料、生产只读等流程
+- 不要把改动同步到线上 `https://platform-testing.yunwusz.com/waybill/`，除非用户明确要求
+
+直接改本地文件并按用户要求验证即可。
