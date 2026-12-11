@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>羊了个羊</title>
+    <link rel="stylesheet" href="./css/game.css?v=sheep4" />
+  </head>
+  <body>
+    <svg id="sprite" aria-hidden="true">
+      <symbol id="sheep" viewBox="0 0 64 64">
+        <circle cx="18" cy="36" r="9" fill="#fff" stroke="#c9b39a" stroke-width="2" />
+        <circle cx="46" cy="36" r="9" fill="#fff" stroke="#c9b39a" stroke-width="2" />
+        <circle cx="26" cy="26" r="8" fill="#fff" stroke="#c9b39a" stroke-width="2" />
+        <circle cx="40" cy="26" r="8" fill="#fff" stroke="#c9b39a" stroke-width="2" />
+        <circle cx="32" cy="34" r="12" fill="#fff" stroke="#c9b39a" stroke-width="2" />
+        <circle cx="32" cy="22" r="8" fill="#ffc7a8" stroke="#e0a88e" stroke-width="1.5" />
+        <circle cx="29.2" cy="21" r="1.4" fill="#3b2a22" />
+        <circle cx="35" cy="21" r="1.4" fill="#3b2a22" />
+        <ellipse cx="32" cy="24.8" rx="2.2" ry="1.5" fill="#e88884" />
+      </symbol>
+      <symbol id="flower" viewBox="0 0 64 64">
+        <circle cx="32" cy="16" r="8" fill="#ff8fb8" />
+        <circle cx="16" cy="32" r="8" fill="#ff8fb8" />
+        <circle cx="48" cy="32" r="8" fill="#ff8fb8" />
+        <circle cx="32" cy="48" r="8" fill="#ff8fb8" />
+        <circle cx="20" cy="20" r="7" fill="#ffb3ce" />
+        <circle cx="44" cy="20" r="7" fill="#ffb3ce" />
+        <circle cx="20" cy="44" r="7" fill="#ffb3ce" />
+        <circle cx="44" cy="44" r="7" fill="#ffb3ce" />
+        <circle cx="32" cy="32" r="8" fill="#ffe56a" />
+      </symbol>
+      <symbol id="carrot" viewBox="0 0 64 64">
+        <path d="M32 18c8 8 12 18 9 32-7 3-14 3-20-1 1-14 4-22 11-31z" fill="#ff8a3d" />
+        <path d="M30 24c5 8 7 16 6 24" fill="none" stroke="#e36b24" stroke-width="2" />
+        <path d="M24 16c5 5 7 5 9-1" fill="none" stroke="#3dae4a" stroke-width="3" stroke-linecap="round" />
+        <path d="M30 12c2 6 7 8 13 3" fill="none" stroke="#67c56a" stroke-width="3" stroke-linecap="round" />
+        <path d="M36 11c-1 6-4 8-10 7" fill="none" stroke="#2f9a44" stroke-width="3" stroke-linecap="round" />
+      </symbol>
+      <symbol id="clover" viewBox="0 0 64 64">
+        <circle cx="32" cy="20" r="10" fill="#7adf78" />
+        <circle cx="20" cy="34" r="10" fill="#3cb85a" />
+        <circle cx="44" cy="34" r="10" fill="#3cb85a" />
+        <path d="M32 40v14" stroke="#2f8f3f" stroke-width="4" stroke-linecap="round" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 64 64">
+        <path fill="#ffc83d" d="M32 6 39.2 22.4 57 24.2 41.6 35.2 46 54 32 44.2 18 54 22.4 35.2 7 24.2 24.8 22.4z" />
+      </symbol>
+      <symbol id="bell" viewBox="0 0 64 64">
+        <path fill="#ffd15a" d="M32 12c-10 0-16 9-16 19l-6 10h44l-6-10c0-10-6-19-16-19z" />
+        <rect x="28" y="7" width="8" height="7" rx="3" fill="#e2a322" />
+        <rect x="12" y="39" width="40" height="6" rx="3" fill="#ffe38a" />
+        <circle cx="32" cy="50" r="5" fill="#e2a322" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="12" fill="#ffd84a" />
+        <g stroke="#ffb703" stroke-width="4" stroke-linecap="round">
+          <path d="M32 8v8M32 48v8M8 32h8M48 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6" />
+        </g>
+      </symbol>
+      <symbol id="mushroom" viewBox="0 0 64 64">
+        <path fill="#ff6b6b" d="M10 36C10 22 20 12 32 12s22 10 22 24z" />
+        <ellipse cx="32" cy="36" rx="22" ry="8" fill="#ff8787" />
+        <circle cx="22" cy="28" r="4" fill="#fff" />
+        <circle cx="40" cy="24" r="3" fill="#fff" />
+        <circle cx="43" cy="32" r="2.4" fill="#fff" />
+        <path fill="#ffe0c2" d="M26 36h12v14a6 6 0 0 1-12 0z" />
+      </symbol>
+    </svg>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <main id="app">
+      <header class="masthead">
+        <h1><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#sheep"></use></svg>羊了个羊</h1>
+        <p class="record">最高通关 <strong id="cleared">0</strong> 关</p>
+      </header>
+      <section id="stage">
+        <div id="hud">
+          <span id="level-label">准备开始</span>
+          <span id="left-label">剩余 0</span>
+          <button id="restart" type="button" hidden>重开</button>
+        </div>
+        <div id="table">
+          <div id="board"><div id="world"></div></div>
+          <div id="mask">
+            <h2 id="mask-title">羊了个羊</h2>
+            <p id="mask-text"></p>
+            <div class="actions">
+              <button id="start" type="button">开始游戏</button>
+              <button id="retry" type="button" hidden>再试一次</button>
+              <button id="next" type="button" hidden>下一关</button>
+              <button id="again" type="button" hidden>再玩一次</button>
+              <button id="home" type="button" hidden>回首页</button>
+            </div>
+          </div>
+        </div>
+        <div id="hold" hidden></div>
+        <div id="tools">
+          <button id="undo" type="button" disabled>撤回 <b>3</b></button>
+          <button id="out" type="button" disabled>移出 <b>3</b></button>
+          <button id="shuffle" type="button" disabled>洗牌 <b>3</b></button>
+        </div>
+        <p id="hint"></p>
+        <div id="bar" aria-label="槽位，最多七张">
+          <div id="slot"></div>
+        </div>
+        <p id="toast" hidden></p>
+      </section>
+    </main>
+    <script type="module" src="./js/main.js?v=sheep4"></script>
+  </body>
+</html>

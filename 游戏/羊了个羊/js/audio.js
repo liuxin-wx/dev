@@ -1,4 +1,4 @@
-/** 用振荡器做出对局音效。浏览器拦截自动播放时，解锁前静默。 */
+/** 轻一点的消除音。浏览器拦截自动播放时，解锁前静默。 */
 
 export function createAudio() {
   let ctx = null;
@@ -19,7 +19,7 @@ export function createAudio() {
     const start = audio.currentTime + (delay || 0);
     const osc = audio.createOscillator();
     const gain = audio.createGain();
-    osc.type = type || "square";
+    osc.type = type || "triangle";
     osc.frequency.setValueAtTime(freq, start);
     gain.gain.setValueAtTime(volume, start);
     gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
@@ -31,32 +31,41 @@ export function createAudio() {
 
   const cues = {
     start() {
-      tone(220, 0.08, "square", 0.05, 0);
-      tone(330, 0.12, "square", 0.05, 0.09);
+      tone(523, 0.08, "triangle", 0.04, 0);
+      tone(659, 0.12, "triangle", 0.04, 0.08);
     },
-    shoot() {
-      tone(520, 0.05, "square", 0.04, 0);
+    tap() {
+      tone(620, 0.05, "triangle", 0.035, 0);
     },
-    kill() {
-      tone(180, 0.12, "sawtooth", 0.06, 0);
-      tone(90, 0.18, "square", 0.05, 0.04);
+    match() {
+      tone(523, 0.08, "triangle", 0.045, 0);
+      tone(659, 0.09, "triangle", 0.045, 0.06);
+      tone(784, 0.14, "triangle", 0.04, 0.12);
     },
-    hurt() {
-      tone(240, 0.1, "square", 0.05, 0);
-      tone(140, 0.16, "square", 0.05, 0.08);
+    bump() {
+      tone(180, 0.08, "sine", 0.03, 0);
     },
-    next() {
-      tone(392, 0.08, "square", 0.05, 0);
-      tone(523, 0.12, "square", 0.05, 0.09);
+    out() {
+      tone(440, 0.07, "triangle", 0.035, 0);
+      tone(330, 0.09, "triangle", 0.03, 0.06);
+    },
+    shuffle() {
+      tone(392, 0.06, "triangle", 0.035, 0);
+      tone(494, 0.06, "triangle", 0.035, 0.05);
+      tone(330, 0.08, "triangle", 0.03, 0.1);
+    },
+    undo() {
+      tone(494, 0.06, "sine", 0.03, 0);
+      tone(392, 0.08, "sine", 0.03, 0.05);
     },
     fail() {
-      tone(196, 0.16, "sawtooth", 0.05, 0);
-      tone(130, 0.28, "sawtooth", 0.05, 0.14);
+      tone(311, 0.14, "sine", 0.04, 0);
+      tone(233, 0.22, "sine", 0.04, 0.1);
     },
     win() {
-      tone(392, 0.1, "square", 0.05, 0);
-      tone(523, 0.1, "square", 0.05, 0.1);
-      tone(659, 0.18, "square", 0.05, 0.2);
+      tone(523, 0.1, "triangle", 0.045, 0);
+      tone(659, 0.1, "triangle", 0.045, 0.09);
+      tone(784, 0.18, "triangle", 0.045, 0.18);
     },
   };
 
@@ -70,7 +79,7 @@ export function createAudio() {
       try {
         cue();
       } catch (err) {
-        // 缺音效时动作仍然生效。
+        // 没有声音时，点击和胜负仍然生效。
       }
     },
   };
